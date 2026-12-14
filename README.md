@@ -8,6 +8,7 @@
 We resolve Question 2 of Kawarabayashi, Kreutzer, Kwon, and Xie (J. Combin. Theory Ser. B 172 (2025), 115–145; arXiv:2007.12257) affirmatively: there exists an absolute constant C > 0 such that for every finite loopless directed graph G (antiparallel arcs allowed) and every positive integer k, either G contains a half-integral packing of k simple directed odd cycles with pairwise distinct vertex sets (every vertex of G belongs to at most two cycles), or G contains a directed odd cycle transversal of size at most C k^29 (log_2(k + 2))^14 for k >= 2 (and 0 for k = 1), hence at most O(k^30). The proof avoids the Directed Grid Theorem completely, combining a superadditive separation reduction, a well-linked depth-first-search spine, a collapsed ear-walkage congestion-2 strong bramble theorem, a bipartite odd-triple sieve, and a two-phase Menger and directional arc-pruning argument in the bipartite double cover G × K_2.
 
 - **Axioms.** Every verified theorem depends only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorry`, no `native_decide`, and no custom axiom in any proof module (`Defs.lean`, `Solution.lean`, and helper modules); `Challenge.lean` holds `sorry` stubs by design as the challenge specification.
+- **Versions.** Lean `v4.35.0` (`leanprover/lean4:v4.35.0`) and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
 - **Size.** 13 Lean modules (10,203 lines total), including the 129-line standalone specification [`Challenge.lean`](Challenge.lean).
 
 ## What is proved
@@ -56,13 +57,15 @@ See [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) for the verbatim specification, module 
 ## How to verify
 
 **Prerequisites:**
-- **Lean / elan:** Install [elan](https://github.com/leanprover/elan) (automatically selects `v4.35.0` from `lean-toolchain`). Allow ~7 GB of disk space for the prebuilt Mathlib `.olean` cache.
+- **Lean / elan:** Install [elan](https://github.com/leanprover/elan) (automatically selects `leanprover/lean4:v4.35.0` from `lean-toolchain`). Allow ~7 GB of disk space for the prebuilt Mathlib `.olean` cache.
 - **Comparator (optional full replay):** On Linux, `lake comparator --paranoid` uses `bubblewrap` (`bwrap`, e.g. `sudo apt install bubblewrap`).
 - **Python 3.10+:** Standard library only (no third-party packages required).
 
 ```bash
 git clone https://github.com/linh-math-proofs/kawarabayashi-kreutzer-2007-12257-q15d342fb
 cd kawarabayashi-kreutzer-2007-12257-q15d342fb
+lake exe cache get   # fetch prebuilt Mathlib .olean files
+lake build
 lake env lean --stdin <<< $'import Solution\n#print axioms KawarabayashiKreutzer2007.main_target'
 lake comparator --paranoid   # independent kernel & spec-equivalence check (Linux + bwrap)
 python3 scripts/verify_alt.py
@@ -80,6 +83,7 @@ python3 scripts/verify_alt.py
 | [`BipartitePartition.lean`](BipartitePartition.lean), [`DigraphBasics.lean`](DigraphBasics.lean), [`KtMinor.lean`](KtMinor.lean), [`Menger.lean`](Menger.lean), [`Step1Superadditive.lean`](Step1Superadditive.lean), [`Step2Spine.lean`](Step2Spine.lean), +4 more | Supporting Lean 4 proof modules |
 | [`comparator.json`](comparator.json) | Comparator target declarations and permitted axiom list |
 | [`formalization.yaml`](formalization.yaml) | Machine-readable formalization metadata (Palomar / Mathlib initiative schema v0.4) |
+| `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | Pinned Lean toolchain and Mathlib dependency versions |
 | [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) | Human review guide: verbatim specification, module map, anti-cheating scan, and trust base |
 | [`scripts/verify_alt.py`](scripts/verify_alt.py) | Independent standalone verification script(s) |
 | [`CITATION.cff`](CITATION.cff), [`LICENSE`](LICENSE) | Citation metadata and Apache-2.0 license |
@@ -87,8 +91,8 @@ python3 scripts/verify_alt.py
 ## Trust base
 
 You trust:
-- the Lean `4` kernel;
-- Mathlib and its pinned dependencies in `lake-manifest.json`;
+- the Lean `v4.35.0` kernel;
+- Mathlib (`56a005855ea1`) and its pinned dependencies in `lake-manifest.json`;
 - [`Challenge.lean`](Challenge.lean) (or the top-level theorem statements) and the Mathlib definitions it uses.
 
 All proof modules are compiled from source and checked by Lean's kernel.

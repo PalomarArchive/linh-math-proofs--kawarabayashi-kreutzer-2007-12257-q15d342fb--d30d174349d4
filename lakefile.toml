@@ -1,0 +1,65 @@
+name = "proof_ws"
+version = "0.1.0"
+defaultTargets = ["Defs", "BipartitePartition", "DigraphBasics", "KtMinor", "Menger", "Step1Superadditive", "Step2Spine", "Step3Walkages", "Step4BipartiteBramble", "Step5TwoPhaseMenger", "WalkageBasics", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "Defs"
+roots = ["Defs"]
+
+[[lean_lib]]
+name = "BipartitePartition"
+roots = ["BipartitePartition"]
+
+[[lean_lib]]
+name = "DigraphBasics"
+roots = ["DigraphBasics"]
+
+[[lean_lib]]
+name = "KtMinor"
+roots = ["KtMinor"]
+
+[[lean_lib]]
+name = "Menger"
+roots = ["Menger"]
+
+[[lean_lib]]
+name = "Step1Superadditive"
+roots = ["Step1Superadditive"]
+
+[[lean_lib]]
+name = "Step2Spine"
+roots = ["Step2Spine"]
+
+[[lean_lib]]
+name = "Step3Walkages"
+roots = ["Step3Walkages"]
+
+[[lean_lib]]
+name = "Step4BipartiteBramble"
+roots = ["Step4BipartiteBramble"]
+
+[[lean_lib]]
+name = "Step5TwoPhaseMenger"
+roots = ["Step5TwoPhaseMenger"]
+
+[[lean_lib]]
+name = "WalkageBasics"
+roots = ["WalkageBasics"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]

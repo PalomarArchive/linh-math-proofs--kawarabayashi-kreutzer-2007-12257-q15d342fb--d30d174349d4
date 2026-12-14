@@ -10,7 +10,7 @@ authors:
 abstract: "We resolve Question 2 of Kawarabayashi, Kreutzer, Kwon, and Xie (J. Combin. Theory Ser. B 172 (2025), 115–145; arXiv:2007.12257) affirmatively: there exists an absolute constant C > 0 such that for every finite loopless directed graph G (antiparallel arcs allowed) and every positive integer k, either G contains a half-integral packing of k simple directed odd cycles with pairwise distinct vertex sets (every vertex of G belongs to at most two cycles), or G contains a directed odd cycle transversal of size at most C k^29 (log_2(k + 2))^14 for k >= 2 (and 0 for k = 1), hence at most O(k^30). The proof avoids the Directed Grid Theorem completely, combining a superadditive separation reduction, a well-linked depth-first-search spine, a collapsed ear-walkage congestion-2 strong bramble theorem, a bipartite odd-triple sieve, and a two-phase Menger and directional arc-pruning argument in the bipartite double cover G × K_2."
 license: "Apache-2.0"
 repository-code: "https://github.com/linh-math-proofs/kawarabayashi-kreutzer-2007-12257-q15d342fb"
-date-released: "2026-12-12"
+date-released: "2026-12-14"
 doi: "10.5281/zenodo.25043301"
 identifiers:
   - type: doi
