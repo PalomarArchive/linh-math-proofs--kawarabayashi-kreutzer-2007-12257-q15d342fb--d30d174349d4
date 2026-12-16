@@ -166,7 +166,7 @@ end
 | `KawarabayashiKreutzer2007.HasDistinctHalfIntegralPacking` | Half-integral packing of k directed odd cycles with pairwise distinct vertex sets (nu_2(G) >= k; defined in Challenge.lean/Defs.lean, proved in prose in Theorem 1 of RESEARCH_NOTE.pdf) |
 | `KawarabayashiKreutzer2007.IsOddCycleHittingSet` | Directed odd cycle transversal (DOCT) S hitting every simple directed odd cycle of G |
 | `KawarabayashiKreutzer2007.PolyHalfIntegralOddCycleEP` | Affirmative statement of Question 2 (existence of a uniform polynomial bound f for indexed half-integral packings) |
-| `KawarabayashiKreutzer2007.StarProp` | Unique giant non-bipartite strong component property (★_k) of Lemma 2.1 |
+| `KawarabayashiKreutzer2007.StarProp` | Unique giant non-bipartite strong component property (★_k) in Section 2 |
 | `KawarabayashiKreutzer2007.superadditive_reduction` | Superadditive separation reduction (Section 2) |
 | `KawarabayashiKreutzer2007.well_linked_spine` | Well-linked path spine linked to T (Section 3) |
 | `KawarabayashiKreutzer2007.spine_to_cong2_bramble` | Well-linked path spine to congestion-2 strong bramble meeting A (Section 4) |

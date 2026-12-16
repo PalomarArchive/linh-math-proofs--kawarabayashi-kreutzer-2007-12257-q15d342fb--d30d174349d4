@@ -1,11 +1,16 @@
 # A Polynomial Half-Integral Erdős–Pósa Theorem for Directed Odd Cycles
 
+[![Palomar Mechanical Preflight](https://github.com/linh-math-proofs/kawarabayashi-kreutzer-2007-12257-q15d342fb/actions/workflows/palomar-preflight.yml/badge.svg)](https://github.com/linh-math-proofs/kawarabayashi-kreutzer-2007-12257-q15d342fb/actions/workflows/palomar-preflight.yml)
+
 **Author:** Linh V. H. Le (ORCID: [0009-0009-4743-5806](https://orcid.org/0009-0009-4743-5806))  
 **Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.25043301](https://doi.org/10.5281/zenodo.25043301)  
 **Source Problem:** [arXiv:2007.12257](https://arxiv.org/abs/2007.12257)  
 **Read:** [Overview](OVERVIEW.pdf) · [Research Note](RESEARCH_NOTE.pdf) · [Review Guide](REVIEW_GUIDE.md)
 
-We resolve Question 2 of Kawarabayashi, Kreutzer, Kwon, and Xie (J. Combin. Theory Ser. B 172 (2025), 115–145; arXiv:2007.12257) affirmatively. The Lean-checked theorem (KawarabayashiKreutzer2007.main_target) proves the existence of a uniform real polynomial f such that for every finite loopless directed graph G (antiparallel arcs allowed) and every positive integer k, either G contains an indexed half-integral packing of k simple directed odd cycles (every vertex of G belongs to at most two cycles), or G contains a directed odd cycle transversal of size at most f(k). The companion note (RESEARCH_NOTE.pdf) further proves a sharpened explicit bound of C k^29 (log_2(k + 2))^14 for k >= 2 (and 0 for k = 1), hence O(k^30), with pairwise distinct vertex sets among the k packed cycles; those sharper quantitative and distinct-vertex-set claims are proved in the companion note and are not mechanized in Lean. Both proofs avoid the Directed Grid Theorem completely, combining a superadditive separation reduction, a well-linked depth-first-search spine, a congestion-2 strong bramble construction (sharpened via collapsed ear-walkages in the companion note), a bipartite odd-triple sieve, and a two-phase Menger and directional arc-pruning argument in the bipartite double cover G × K_2.
+> [!TIP]
+> **Start here for the quick idea:** Read the 1-page visual [**Overview**](OVERVIEW.pdf) first, then the full proof in [**Research Note**](RESEARCH_NOTE.pdf).
+
+We resolve Question 2 of Kawarabayashi, Kreutzer, Kwon, and Xie (J. Combin. Theory Ser. B 172 (2025), 115–145; arXiv:2007.12257) affirmatively. The Lean-checked theorem (KawarabayashiKreutzer2007.main_target) proves the existence of a uniform real polynomial f such that for every finite loopless directed graph G (antiparallel arcs allowed) and every positive integer k, either G contains an indexed half-integral packing of k simple directed odd cycles (every vertex of G belongs to at most two cycles), or G contains a directed odd cycle transversal of size at most f(k). The companion note (RESEARCH_NOTE.pdf) further proves a sharpened explicit bound of C k^29 (log_2(k + 2))^14 for k >= 2 (and 0 for k = 1), hence O(k^30), with pairwise distinct vertex sets among the k packed cycles; those sharper quantitative and distinct-vertex-set claims are proved in the companion note and are not mechanized in Lean. Both proofs avoid the Directed Grid Theorem completely, combining a superadditive separation reduction, a well-linked path spine, a congestion-2 strong bramble construction (sharpened via collapsed ear-walkages in the companion note), a bipartite odd-triple sieve, and a two-phase Menger and directional arc-pruning argument in the bipartite double cover G × K_2.
 
 - **Axioms.** Every verified theorem depends only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorry`, no `native_decide`, and no custom axiom in any proof module (`Defs.lean`, `Solution.lean`, and helper modules); `Challenge.lean` holds `sorry` stubs by design as the challenge specification.
 - **Versions.** Lean `v4.35.0` (`leanprover/lean4:v4.35.0`) and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
@@ -30,7 +35,7 @@ The formal statement is fixed in [`Challenge.lean`](Challenge.lean) (129 lines, 
 | `KawarabayashiKreutzer2007.HasDistinctHalfIntegralPacking` | Half-integral packing of k directed odd cycles with pairwise distinct vertex sets (nu_2(G) >= k; defined in Challenge.lean/Defs.lean, proved in prose in Theorem 1 of RESEARCH_NOTE.pdf) |
 | `KawarabayashiKreutzer2007.IsOddCycleHittingSet` | Directed odd cycle transversal (DOCT) S hitting every simple directed odd cycle of G |
 | `KawarabayashiKreutzer2007.PolyHalfIntegralOddCycleEP` | Affirmative statement of Question 2 (existence of a uniform polynomial bound f for indexed half-integral packings) |
-| `KawarabayashiKreutzer2007.StarProp` | Unique giant non-bipartite strong component property (★_k) of Lemma 2.1 |
+| `KawarabayashiKreutzer2007.StarProp` | Unique giant non-bipartite strong component property (★_k) in Section 2 |
 | `KawarabayashiKreutzer2007.superadditive_reduction` | Superadditive separation reduction (Section 2) |
 | `KawarabayashiKreutzer2007.well_linked_spine` | Well-linked path spine linked to T (Section 3) |
 | `KawarabayashiKreutzer2007.spine_to_cong2_bramble` | Well-linked path spine to congestion-2 strong bramble meeting A (Section 4) |
