@@ -11,10 +11,10 @@ abstract: "We resolve Question 2 of Kawarabayashi, Kreutzer, Kwon, and Xie (J. C
 license: "Apache-2.0"
 repository-code: "https://github.com/linh-math-proofs/kawarabayashi-kreutzer-2007-12257-q15d342fb"
 date-released: "2026-12-16"
-doi: "10.5281/zenodo.25043301"
+doi: "10.5281/zenodo.25033788"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.25043301"
+    value: "10.5281/zenodo.25033788"
     description: "Zenodo Concept DOI (always resolves to the latest version)"
 keywords:
   - "mathematics"

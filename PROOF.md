@@ -3,7 +3,7 @@
 - **Author:** Linh V. H. Le (`Unaffiliated, USA`, ORCID `0009-0009-4743-5806`)
 - **Repository:** <https://github.com/linh-math-proofs/kawarabayashi-kreutzer-2007-12257-q15d342fb>
 - **Source problem:** arXiv:2007.12257
-- **Zenodo DOI:** <https://doi.org/10.5281/zenodo.25043301>
+- **Zenodo DOI:** <https://doi.org/10.5281/zenodo.25033788>
 - **Canonical files:** [`RESEARCH_NOTE.pdf`](RESEARCH_NOTE.pdf) · [`RESEARCH_NOTE.tex`](RESEARCH_NOTE.tex) · [`CITATION.cff`](CITATION.cff)
 
 ---

@@ -2,7 +2,7 @@
 
 This guide is for human readers auditing the formalization on GitHub without installing Lean. The accompanying mathematical exposition is in [`RESEARCH_NOTE.pdf`](RESEARCH_NOTE.pdf).
 
-- **Permanent archive (Zenodo Concept DOI):** [https://doi.org/10.5281/zenodo.25043301](https://doi.org/10.5281/zenodo.25043301)
+- **Permanent archive (Zenodo Concept DOI):** [https://doi.org/10.5281/zenodo.25033788](https://doi.org/10.5281/zenodo.25033788)
 - **Source problem:** [arXiv:2007.12257](https://arxiv.org/abs/2007.12257)
 - **Pinned toolchain:** `leanprover/lean4:v4.35.0`, Mathlib `56a005855ea1`
 

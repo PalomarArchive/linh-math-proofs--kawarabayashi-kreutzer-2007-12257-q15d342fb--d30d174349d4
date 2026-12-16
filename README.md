@@ -3,12 +3,15 @@
 [![Palomar Mechanical Preflight](https://github.com/linh-math-proofs/kawarabayashi-kreutzer-2007-12257-q15d342fb/actions/workflows/palomar-preflight.yml/badge.svg)](https://github.com/linh-math-proofs/kawarabayashi-kreutzer-2007-12257-q15d342fb/actions/workflows/palomar-preflight.yml)
 
 **Author:** Linh V. H. Le (ORCID: [0009-0009-4743-5806](https://orcid.org/0009-0009-4743-5806))  
-**Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.25043301](https://doi.org/10.5281/zenodo.25043301)  
+**Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.25033788](https://doi.org/10.5281/zenodo.25033788)  
 **Source Problem:** [arXiv:2007.12257](https://arxiv.org/abs/2007.12257)  
 **Read:** [Overview](OVERVIEW.pdf) · [Research Note](RESEARCH_NOTE.pdf) · [Review Guide](REVIEW_GUIDE.md)
 
-> [!TIP]
-> **Start here for the quick idea:** Read the 1-page visual [**Overview**](OVERVIEW.pdf) first, then the full proof in [**Research Note**](RESEARCH_NOTE.pdf).
+## Quick Idea (Overview)
+
+[![Research Overview](OVERVIEW.png)](OVERVIEW.pdf)
+
+**Download:** [Overview PDF](https://github.com/linh-math-proofs/kawarabayashi-kreutzer-2007-12257-q15d342fb/raw/main/OVERVIEW.pdf) · [Research Note PDF](https://github.com/linh-math-proofs/kawarabayashi-kreutzer-2007-12257-q15d342fb/raw/main/RESEARCH_NOTE.pdf) · [Preview PDFs on Zenodo](https://doi.org/10.5281/zenodo.25033788)
 
 We resolve Question 2 of Kawarabayashi, Kreutzer, Kwon, and Xie (J. Combin. Theory Ser. B 172 (2025), 115–145; arXiv:2007.12257) affirmatively. The Lean-checked theorem (KawarabayashiKreutzer2007.main_target) proves the existence of a uniform real polynomial f such that for every finite loopless directed graph G (antiparallel arcs allowed) and every positive integer k, either G contains an indexed half-integral packing of k simple directed odd cycles (every vertex of G belongs to at most two cycles), or G contains a directed odd cycle transversal of size at most f(k). The companion note (RESEARCH_NOTE.pdf) further proves a sharpened explicit bound of C k^29 (log_2(k + 2))^14 for k >= 2 (and 0 for k = 1), hence O(k^30), with pairwise distinct vertex sets among the k packed cycles; those sharper quantitative and distinct-vertex-set claims are proved in the companion note and are not mechanized in Lean. Both proofs avoid the Directed Grid Theorem completely, combining a superadditive separation reduction, a well-linked path spine, a congestion-2 strong bramble construction (sharpened via collapsed ear-walkages in the companion note), a bipartite odd-triple sieve, and a two-phase Menger and directional arc-pruning argument in the bipartite double cover G × K_2.
 
@@ -119,7 +122,7 @@ Citation metadata is also provided in [`CITATION.cff`](CITATION.cff):
   author       = {Linh V. H. Le},
   title        = {A Polynomial Half-Integral Erdős–Pósa Theorem for Directed Odd Cycles},
   year         = {2026},
-  doi          = {10.5281/zenodo.25043301},
-  url          = {https://doi.org/10.5281/zenodo.25043301}
+  doi          = {10.5281/zenodo.25033788},
+  url          = {https://doi.org/10.5281/zenodo.25033788}
 }
 ```
