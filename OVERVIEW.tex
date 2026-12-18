@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.86in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks,
+  pdftitle={Overview: A Polynomial Half-Integral Erdos-Posa Theorem for Directed Odd Cycles},
+  pdfauthor={Linh V. H. Le}]{hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\newcommand{\Ktwo}{\vec{K}_2}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cQ}{\mathcal{Q}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries A Polynomial Half-Integral Erd\H{o}s--P\'osa Theorem\\[2pt] for Directed Odd Cycles}\\[5pt]
+  {\normalsize Linh V.\ H.\ Le \quad (\emph{Unaffiliated, USA}) \quad $\cdot$ \quad Research Overview}
+\end{center}
+
+\hrule
+\medskip
+
+\noindent\textbf{Main result.}
+We resolve Question~2 of Kawarabayashi, Kreutzer, Kwon, and Xie (\emph{J.\ Combin.\ Theory Ser.\ B} \textbf{172} (2025), 115--145; arXiv:2007.12257) affirmatively, collapsing their exponential-tower bound to a degree-$30$ polynomial:
+
+\medskip
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{
+\textbf{Theorem~1.} \emph{There is an absolute constant $C > 0$ such that for every finite loopless digraph $G$ (antiparallel arcs allowed) and every integer $k \ge 1$, either $G$ contains $k$ simple directed odd cycles with pairwise distinct vertex sets of vertex congestion at most~$2$, or $G$ has a directed odd cycle transversal of size at most $F(k)$, where $F(1) = 0$ and $F(k) = C k^{29}(\log_2(k+2))^{14}$ for $k \ge 2$ (hence $O(k^{30})$).}
+}}
+
+\medskip
+\noindent\textbf{Prior barrier.}
+The proof of Kawarabayashi, Kreutzer, Kwon, and Xie invokes the Directed Grid Theorem inside $f(i) \le 96 f_{\mathrm{wall}}^2(2^{34} i^6 + 4 i f(i-1))$, producing an exponential tower. As they observed, a polynomial bound requires either a polynomial Directed Grid Theorem or a wall-free method.
+
+\medskip
+\noindent\textbf{Five-stage wall-free architecture.}
+We bypass directed grids via a convexity separation reduction, congestion-$2$ strong brambles, and two-phase Menger in the bipartite double cover $G \times \Ktwo$:
+
+\begin{center}
+\begin{tikzpicture}[
+  >=Stealth,
+  box/.style={draw=black!75, rounded corners=3pt, fill=blue!5, align=center,
+              font=\footnotesize, minimum height=1.22cm, inner sep=4.5pt},
+  accent/.style={draw=red!65!black, thick, rounded corners=3pt, fill=orange!9, align=center,
+                 font=\footnotesize, minimum height=1.22cm, inner sep=4.5pt},
+  arr/.style={->, thick, black!75}
+]
+  \node[box, text width=3.5cm] (s1) at (0, 0)
+    {\textbf{1. Convexity Split}\\Unique giant $C_X$ for\\$|X| \le O(k^{28}\log^{14} k)$};
+  \node[box, text width=3.8cm] (s2) at (4.65, 0)
+    {\textbf{2. Bramble-Path Spine}\\Well-linked $A \subseteq V(P)$\\$|A| = O(k^{14}\log^7 k)$};
+  \node[accent, text width=4.2cm] (s3) at (9.65, 0)
+    {\textbf{3. Ear-Walkage Collapse}\\Congestion-$2$ strong bramble\\$\cB_0$ ($|\cB_0|=78k$) hitting $A$};
+
+  \node[box, text width=5.1cm] (s4) at (2.15, -2.55)
+    {\textbf{4. Odd-Triple Sieve}\\Extract $2k-1$ odd-cycle bag triples or leave\\$72k$ bipartite bags $\cB$ tethered to $C_Y$ ($|Y|<18k$)};
+  \node[accent, text width=6.1cm] (s5) at (8.75, -2.55)
+    {\textbf{5. Two-Phase Menger in $G \times \Ktwo$}\\Shorten $18k$ bridges $\cP$, prune unshielded arcs at\\remaining bags' $(\pm)$-lifts, extract $6k$ paths $\cQ$\\$\Rightarrow$ $2k$ congestion-$2$ odd walks};
+
+  \draw[arr] (s1) -- (s2);
+  \draw[arr] (s2) -- (s3);
+  \draw[arr, rounded corners=4pt] (s3.south) -- ++(0,-0.34) -| (s4.north);
+  \draw[arr] (s4) -- (s5);
+\end{tikzpicture}
+\end{center}
+
+\noindent\textbf{Key mechanisms.}
+In Stage~3, linking all pairs among $N = \Theta(w\sqrt{\log w})$ closed walks (twice the Kostochka--Thomason threshold plus~$1$) classifies each pair as cyclic or as an untangled \emph{ear-walkage} starting and ending on $W_i$ while touching $W_j$. Whichever type claims half the pairs forces a $K_w$-minor whose branch sets form a congestion-$2$ strong bramble directly, eliminating strong-system recursion to keep the spine at $O(k^{14}\log^7 k)$. In Stage~5, lifting the $72k$ bipartite bags into $G \times \Ktwo$ and shortening $18k$ Phase~1 bridges $\cP$ to avoid the $36k$ remaining bags internally lets us delete arcs entering the remaining bags' $(+)$-lift outside the $18k$ start-bags' $(+)$-lift and arcs leaving the remaining bags' $(-)$-lift outside the $18k$ end-bags' $(-)$-lift without breaking $\cP$. Phase~2 Menger then yields $6k$ paths whose $2k$ endpoint-disjoint closures inside the bipartite bag-union have vertex congestion at most~$2$.
+
+\medskip
+\noindent\textbf{Trust boundary.}
+A self-contained Lean formalization (\texttt{KawarabayashiKreutzer2007.main\_target}, verified using only Lean's standard axioms, proving elementary polynomial versions of its graph-theoretic ingredients internally) proves the existence of a uniform real polynomial bound for \emph{indexed} half-integral packings, settling Question~2 affirmatively. The sharpened explicit bound $C k^{29}(\log_2(k+2))^{14} \le O(k^{30})$ (via Menger's theorem, Kawarabayashi--Kreutzer's bramble-path lemma, Kostochka--Thomason clique-minor density, Reed--Wood's Lemma~4.3, Masa\v{r}\'{\i}k et al.'s Lemma~15, finite averaging, and ear-walkages) and the strengthening to pairwise distinct vertex sets in Theorem~1 are proved in prose in the companion Research Note and are not mechanized in Lean. The formal proof and archive live at \url{https://doi.org/10.5281/zenodo.25043301}. Palomar Registry: \href{https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000166&version=1}{\texttt{PALOMAR-2026-12-18-000166}}.
+
+\end{document}

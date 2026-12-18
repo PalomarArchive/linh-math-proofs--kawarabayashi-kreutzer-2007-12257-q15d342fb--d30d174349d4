@@ -4,6 +4,7 @@
 - **Repository:** <https://github.com/linh-math-proofs/kawarabayashi-kreutzer-2007-12257-q15d342fb>
 - **Source problem:** arXiv:2007.12257
 - **Zenodo DOI:** <https://doi.org/10.5281/zenodo.25033788>
+- **Palomar Registry (Lean-verified):** [PALOMAR-2026-12-18-000166](https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000166&version=1)
 - **Canonical files:** [`RESEARCH_NOTE.pdf`](RESEARCH_NOTE.pdf) · [`RESEARCH_NOTE.tex`](RESEARCH_NOTE.tex) · [`CITATION.cff`](CITATION.cff)
 
 ---
@@ -383,7 +384,7 @@ so $(\log_2(k + 2))^{14} \le 3 \bigl(\frac{14}{e \ln 2}\bigr)^{14} k$ and $F(k) 
 
 ## Verification and Acknowledgments
 
-The language model Gemini 4 Neon did the heavy lifting on both the proof and the prose; the author claims no mastery of the subject. A computer-checked Lean proof of the main result is archived at <https://doi.org/10.5281/zenodo.25043301>.
+The language model Gemini 4 Neon did the heavy lifting on both the proof and the prose; the author claims no mastery of the subject. A computer-checked Lean proof of the main result is archived at <https://doi.org/10.5281/zenodo.25043301>. The formalization is independently verified and registered in the Palomar Registry (`PALOMAR-2026-12-18-000166`, <https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000166&version=1>).
 
 ## References
 
